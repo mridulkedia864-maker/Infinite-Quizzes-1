@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Quizzes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-infinity"></i> Infinite Quizzes
+        </div>
+        <div class="auth-buttons">
+            <button class="btn btn-outline" id="signInBtn">Sign In</button>
+            <button class="btn btn-primary" id="signUpBtn">Sign Up</button>
+        </div>
+    </header>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="authModalOverlay">
+        <!-- Sign In Modal -->
+        <div class="modal" id="signInModal">
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="signInForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Sign In</button>
+            </form>
+        </div>
+
+        <!-- Sign Up Modal -->
+        <div class="modal hidden" id="signUpModal">
+            <div class="modal-header">
+                <h2>Join Us</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="signUpForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Create a password">
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="app-container">
+
+        <!-- View 1: Home -->
+        <section id="homeView" class="view active-view">
+            <div class="hero">
+                <h1>Test Your Knowledge in the <br><span>Infinite</span> Multiverse</h1>
+                <p>Select your category, choose your difficulty, and dive into the ultimate quiz experience.</p>
+            </div>
+
+            <div class="selection-area">
+                <div class="categories-grid" id="categoriesGrid">
+                    <div class="category-card" data-category="gaming">
+                        <div class="icon">🎮</div>
+                        <h3>Gaming</h3>
+                    </div>
+                    <div class="category-card" data-category="cricket">
+                        <div class="icon">🏏</div>
+                        <h3>Cricket</h3>
+                    </div>
+                    <div class="category-card" data-category="anime">
+                        <div class="icon">🍥</div>
+                        <h3>Anime</h3>
+                    </div>
+                    <div class="category-card" data-category="coding">
+                        <div class="icon">💻</div>
+                        <h3>Coding</h3>
+                    </div>
+                </div>
+
+                <div class="configuration-panel hidden" id="configPanel">
+                    <h3 id="selectedCategoryTitle">Configure your quiz</h3>
+
+                    <div class="dropdown-group">
+                        <label>Select Topic</label>
+                        <select id="subCategorySelect" required>
+                            <option value="" disabled selected>-- Choose Topic --</option>
+                        </select>
+                    </div>
+
+                    <div class="dropdown-group">
+                        <label>Select Difficulty</label>
+                        <select id="difficultySelect" required>
+                            <option value="" disabled selected>-- Choose Difficulty --</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="moderate">Moderate</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-glow full-width" id="startQuizBtn" disabled>Start Quiz <i
+                            class="fa-solid fa-play"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 2: Quiz -->
+        <section id="quizView" class="view hidden">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span class="badge" id="quizTopicBadge">Topic</span>
+                    <span class="badge badge-outline" id="quizDifficultyBadge">Difficulty</span>
+                </div>
+                <div class="timer" id="timerDisplay">
+                    <i class="fa-regular fa-clock"></i> <span>05:00</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <div class="question-counter">Question <span id="currentQNum">1</span>/10</div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="questionText">Loading...</h2>
+                <div class="options-grid" id="optionsGrid">
+                    <!-- Dynamic Options -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn btn-primary hidden" id="nextQuestionBtn">Next Question <i
+                        class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- View 3: Results -->
+        <section id="resultView" class="view hidden">
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2>Quiz Completed!</h2>
+                <p id="resultMessage">Let's see how you did.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>Total Correct</h4>
+                        <div class="stat-value"><span id="scoreDisplay">0</span>/10</div>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Accuracy</h4>
+                        <div class="stat-value" id="accuracyDisplay">0%</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-glow full-width" id="playAgainBtn"><i class="fa-solid fa-rotate-right"></i> Play
+                    Again</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Created by Mridul Kedia &copy; 2026 Infinite Quizzes</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
